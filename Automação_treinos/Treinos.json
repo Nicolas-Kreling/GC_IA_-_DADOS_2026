@@ -6,7 +6,7 @@
         "rule": {
           "interval": [
             {
-              "triggerAtHour": 14
+              "triggerAtHour": 21
             }
           ]
         }
@@ -89,7 +89,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "d9297cc8-6de9-4f19-b7d9-3dd1f54ba09b",
+  "versionId": "a3be8e08-aa67-485c-8045-2e6098a8acbc",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "c4b67600add0dc4ac4ba8fec867340de1e7f0b6fd28ac63f05676b4cf3f51781"
