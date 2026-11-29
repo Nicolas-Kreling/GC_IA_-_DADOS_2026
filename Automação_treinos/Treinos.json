@@ -1,0 +1,99 @@
+{
+  "name": "Treinos",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 14
+            }
+          ]
+        }
+      },
+      "name": "Todo dia 21h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        192
+      ],
+      "id": "f9e6096f-4574-423d-bbd0-033367240d5b"
+    },
+    {
+      "parameters": {
+        "jsCode": "const plano = {\n  0: 'Descanso 😴',\n  1: 'Musculação: pernas 🦵',\n  2: 'Vôlei 🏐',\n  3: 'Musculação: upper 💪',\n  4: 'Descanso ou mobilidade 😴',\n  5: 'Vôlei 🏐',\n  6: 'Musculação: upper 💪'\n};\nconst hojeSP = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));\nconst amanha = (hojeSP.getDay() + 1) % 7;\nreturn [{ json: { assunto: 'Treino de amanhã', mensagem: 'Treino de amanhã: ' + plano[amanha] } }];"
+      },
+      "name": "Define treino de amanhã",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        192
+      ],
+      "id": "010c07a8-3f83-42fc-a2ab-4035f26c430e"
+    },
+    {
+      "parameters": {
+        "fromEmail": "nicolaskreling1@gmail.com",
+        "toEmail": "nicolaskreling1@gmail.com",
+        "subject": "={{ $json.assunto }}",
+        "emailFormat": "text",
+        "text": "={{ $json.mensagem }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        608,
+        192
+      ],
+      "id": "50a24d40-3807-4153-a0eb-97e4beed3678",
+      "name": "Send an Email",
+      "webhookId": "d9962874-6078-4f2e-aed9-548c877236a7",
+      "credentials": {
+        "smtp": {
+          "id": "hOg8N2WWad3kRaRq",
+          "name": "SMTP account 5"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Todo dia 21h": {
+      "main": [
+        [
+          {
+            "node": "Define treino de amanhã",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define treino de amanhã": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d9297cc8-6de9-4f19-b7d9-3dd1f54ba09b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c4b67600add0dc4ac4ba8fec867340de1e7f0b6fd28ac63f05676b4cf3f51781"
+  },
+  "id": "7FMERu4neODFZ5TM",
+  "tags": []
+}
